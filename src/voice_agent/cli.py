@@ -3,14 +3,17 @@
 from __future__ import annotations
 
 import argparse
+import glob
 import os
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 from .config import PROJECT_ROOT, ConfigError, load_config
 from .evaluation import accuracy, load_cases, run_eval
 from .knowledge import KnowledgeBase
+from .latency import extract_latencies, summarize_latencies
 from .tools import search_knowledge
 
 EVAL_PATH = PROJECT_ROOT / "eval" / "questions.json"
@@ -198,6 +201,33 @@ def cmd_submission_check(args: argparse.Namespace) -> int:
     return 0 if not failed else 1
 
 
+def cmd_latency(args: argparse.Namespace) -> int:
+    """Thống kê latency (trung bình, p50, p90, min, max) từ các file transcript JSONL."""
+    paths: list[Path] = []
+    for raw in args.paths:
+        if any(ch in raw for ch in "*?[]"):
+            matches = sorted(Path(p) for p in glob.glob(raw))
+            paths.extend(matches)
+        else:
+            p = Path(raw)
+            if p.is_file():
+                paths.append(p)
+    if not paths:
+        print("✗ Không tìm thấy file transcript nào.")
+        return 1
+    values = extract_latencies(paths)
+    if not values:
+        print("✗ Không có bản ghi latency nào trong các file đã chọn.")
+        return 1
+    stats = summarize_latencies(values)
+    print(f"Files: {len(paths)} | Turns: {stats.count}")
+    print(f"  Mean: {stats.mean_s:.3f}s")
+    print(f"  P50 : {stats.p50_s:.3f}s")
+    print(f"  P90 : {stats.p90_s:.3f}s")
+    print(f"  Min : {stats.min_s:.3f}s | Max: {stats.max_s:.3f}s")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="voice-agent", description="Day 26 Voice Agent hỏi đáp")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -222,6 +252,13 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("submission-check", help="Checklist trước khi nộp bài").set_defaults(
         func=cmd_submission_check
     )
+
+    lat = sub.add_parser(
+        "latency",
+        help="Thống kê latency trung bình và p90 từ logs/transcript-*.jsonl",
+    )
+    lat.add_argument("paths", nargs="+", help="Đường dẫn hoặc glob tới file transcript JSONL")
+    lat.set_defaults(func=cmd_latency)
     return parser
 
 
