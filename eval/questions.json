@@ -1,12 +1,90 @@
 [
-  {"question": "voice agent là cái gì vậy", "expect": "Voice agent là gì?"},
-  {"question": "pipeline cascade hoạt động ra sao", "expect": "Pipeline cascade STT LLM TTS hoạt động như thế nào?"},
-  {"question": "STT là gì", "expect": "Speech-to-Text STT là gì?"},
-  {"question": "tổng hợp giọng nói text to speech", "expect": "Text-to-Speech TTS là gì?"},
-  {"question": "VAD dùng để làm gì", "expect": "VAD phát hiện giọng nói là gì?"},
-  {"question": "do tre cua voice agent", "expect": "Độ trễ latency trong voice agent là gì?"},
-  {"question": "cách giảm độ trễ cho bot", "expect": "Làm sao để giảm độ trễ?"},
-  {"question": "ngắt lời bot khi nó đang nói", "expect": "Barge-in hay ngắt lời là gì?"},
-  {"question": "giá vàng hôm nay bao nhiêu", "expect": null},
-  {"question": "thời tiết Hà Nội ngày mai", "expect": null}
+  {
+    "question": "cửa hàng mở đến mấy giờ tối, có làm chủ nhật không",
+    "expect": "Giờ mở cửa và địa chỉ cửa hàng TechZone?"
+  },
+  {
+    "question": "mua laptop ở đây được bảo hành mấy năm",
+    "expect": "Thời gian bảo hành điện thoại và laptop bao lâu?"
+  },
+  {
+    "question": "máy mới mua bị lỗi màn hình có được đổi mới không",
+    "expect": "Chính sách đổi trả 1 đổi 1 áp dụng thế nào?"
+  },
+  {
+    "question": "điện thoại rớt nước rơi vỡ có được sửa miễn phí không",
+    "expect": "Trường hợp nào bị từ chối bảo hành?"
+  },
+  {
+    "question": "mất hóa đơn giấy và vỏ hộp rồi thì có đi bảo hành được không",
+    "expect": "Bảo hành có cần giữ hộp và hóa đơn giấy không?"
+  },
+  {
+    "question": "gửi máy đi sửa bảo hành chờ mấy ngày, có máy xài tạm không",
+    "expect": "Thời gian sửa chữa bảo hành mất bao lâu?"
+  },
+  {
+    "question": "ship nội thành Hà Nội bao lâu tới và phí ship bao nhiêu",
+    "expect": "Phí giao hàng và thời gian nhận hàng ra sao?"
+  },
+  {
+    "question": "nhận hàng có được mở hộp kiểm tra trước khi trả tiền không",
+    "expect": "Có được kiểm tra hàng trước khi thanh toán không?"
+  },
+  {
+    "question": "quẹt thẻ tín dụng Visa có bị tính thêm phí không",
+    "expect": "Cửa hàng hỗ trợ những hình thức thanh toán nào?"
+  },
+  {
+    "question": "mua tra gop khong lai suat can dieu kien gi",
+    "expect": "Chính sách mua trả góp 0 phần trăm lãi suất?"
+  },
+  {
+    "question": "hủy đơn đã chuyển khoản thì bao lâu nhận lại tiền",
+    "expect": "Thủ tục hoàn tiền khi hủy đơn hoặc trả hàng mất bao lâu?"
+  },
+  {
+    "question": "mình muốn thu cũ đổi mới lên đời điện thoại",
+    "expect": "Chính sách thu cũ đổi mới trade-in áp dụng cho máy nào?"
+  },
+  {
+    "question": "công ty mình cần xuất hóa đơn đỏ VAT",
+    "expect": "Có hỗ trợ xuất hóa đơn VAT cho công ty không?"
+  },
+  {
+    "question": "dây cáp sạc và tai nghe mua ở shop bảo hành sao",
+    "expect": "Bảo hành phụ kiện sạc cáp tai nghe như thế nào?"
+  },
+  {
+    "question": "tra cuu tinh trang don hang o dau",
+    "expect": "Làm sao để kiểm tra tình trạng đơn hàng và bảo hành?"
+  },
+  {
+    "question": "mua máy có được cài phần mềm với vệ sinh laptop miễn phí không",
+    "expect": "Cửa hàng có dán màn hình và cài đặt phần mềm miễn phí không?"
+  },
+  {
+    "question": "đặt cọc pre-order xong đổi ý có lấy lại cọc được không",
+    "expect": "Quy định đặt cọc khi mua hàng đặt trước pre-order?"
+  },
+  {
+    "question": "số hotline khiếu nại chăm sóc khách hàng là gì",
+    "expect": "Tổng đài chăm sóc khách hàng và khiếu nại liên hệ thế nào?"
+  },
+  {
+    "question": "giá iPhone 16 Pro Max hôm nay bao nhiêu tiền",
+    "expect": null
+  },
+  {
+    "question": "thời tiết Hà Nội ngày mai có mưa không",
+    "expect": null
+  },
+  {
+    "question": "chỉ mình cách nấu phở bò ngon",
+    "expect": null
+  },
+  {
+    "question": "giá cổ phiếu VinGroup hôm nay tăng hay giảm",
+    "expect": null
+  }
 ]
